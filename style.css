@@ -22,9 +22,8 @@ body { position: fixed; inset: 0; }
   position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  width: var(--vw, 100vw);
+  height: var(--vh, 100vh);
   display: flex;
   flex-direction: column;
   padding:
@@ -38,15 +37,14 @@ body { position: fixed; inset: 0; }
    giramos todo 90° para que el piano siempre quede a lo largo. */
 @media (orientation: portrait) {
   #app {
-    width: 100vh;
-    width: 100dvh;
-    height: 100vw;
+    width: var(--vh, 100vh);
+    height: var(--vw, 100vw);
     transform-origin: top left;
-    transform: translateX(100vw) rotate(90deg);
+    transform: translateX(var(--vw, 100vw)) rotate(90deg);
     /* Con el giro, el borde superior físico (isla dinámica) queda a la izquierda del piano. */
     padding:
       max(6px, env(safe-area-inset-right))
-      max(10px, env(safe-area-inset-bottom))
+      max(10px, calc(env(safe-area-inset-bottom) * 0.5))
       max(8px, env(safe-area-inset-left))
       max(10px, env(safe-area-inset-top));
   }
@@ -126,6 +124,7 @@ body { position: fixed; inset: 0; }
 
 .key.black {
   height: 62%;
+  font-size: 14px;
   background: linear-gradient(#333, #111 90%);
   border-radius: 0 0 5px 5px;
   color: #ddd;
@@ -135,10 +134,15 @@ body { position: fixed; inset: 0; }
 }
 .key.black.down { background: linear-gradient(#555, #2a2a2a); box-shadow: none; }
 
-.key .n1 { font-size: 17px; font-weight: 700; line-height: 1.15; }
-.key .n2 { font-size: 12px; opacity: .75; line-height: 1.15; }
+.key .n1 { font-size: 16px; font-weight: 700; line-height: 1.15; }
+.key .n2 { font-size: 11px; opacity: .75; line-height: 1.15; }
 .key.white .oct { font-size: 11px; opacity: .45; }
 .key.tonic .n1 { color: #8a1c1c; }
+
+@media (max-width: 760px) and (orientation: landscape), (max-height: 760px) and (orientation: portrait) {
+  .key.black .n1 { font-size: 13px; }
+  .key.black .n2 { font-size: 10px; }
+}
 
 /* Pantalla de inicio: el audio del iPhone solo arranca con un toque. */
 #start {

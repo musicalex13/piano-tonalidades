@@ -1,6 +1,6 @@
 # Piano para tonalidades
 
-Piano de una octava (Do a Do) para ubicar de oído la tonalidad de una canción desde el iPhone.
+Piano de octava y media (de Do hasta el Sol de la octava siguiente) para ubicar de oído la tonalidad de una canción desde el iPhone.
 
 - Abre siempre a lo largo, en horizontal: si el teléfono está en vertical, el piano se gira solo.
 - Varios dedos a la vez y deslizando entre teclas.

@@ -16,9 +16,11 @@
   };
   const save = () => { try { localStorage.setItem('piano-ajustes', JSON.stringify(state)); } catch (e) {} };
 
-  // 13 teclas: Do..Si + el Do de arriba. i = semitonos desde el Do de abajo.
+  // Octava y media: del Do hasta el Sol de la octava siguiente (20 teclas).
+  // i = semitonos desde el Do de abajo.
+  const LAST = 19;
   const KEYS = [];
-  for (let i = 0; i <= 12; i++) KEYS.push({ i, pc: i % 12, black: IS_BLACK[i % 12] });
+  for (let i = 0; i <= LAST; i++) KEYS.push({ i, pc: i % 12, black: IS_BLACK[i % 12] });
 
   const midiOf = (i) => 12 * (state.octave + 1) + i; // Do4 = 60
   const freqOf = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
@@ -143,6 +145,17 @@
     v.out.gain.setTargetAtTime(0, t, r);
     v.oscs.forEach((o) => { try { o.stop(t + r * 6); } catch (e) {} });
   }
+
+  // ---------- Tamaño real de la pantalla ----------
+  // iOS no siempre da bien 100vh en la app de inicio; medimos la ventana nosotros.
+  function fit() {
+    const r = document.documentElement.style;
+    r.setProperty('--vw', window.innerWidth + 'px');
+    r.setProperty('--vh', window.innerHeight + 'px');
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 250));
 
   // ---------- Teclado ----------
   const kb = document.getElementById('keyboard');
@@ -308,5 +321,11 @@
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+    // Cuando llega una versión nueva, recarga una vez para usarla.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
   }
 })();

@@ -1,7 +1,7 @@
 {
   "name": "Piano para tonalidades",
   "short_name": "Piano",
-  "description": "Piano de una octava para ubicar tonalidades de oído.",
+  "description": "Piano de octava y media para ubicar tonalidades de oído.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

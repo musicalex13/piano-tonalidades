@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra sin conexión.
-const CACHE = 'piano-v1';
+const CACHE = 'piano-v2';
 const FILES = [
   './',
   'index.html',
@@ -12,7 +12,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
