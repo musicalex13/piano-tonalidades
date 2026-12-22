@@ -15,7 +15,7 @@ html, body {
   overscroll-behavior: none;
 }
 
-body { position: fixed; inset: 0; }
+body { position: fixed; top: 0; left: 0; width: var(--vw, 100%); height: var(--vh, 100%); }
 
 /* El contenedor ocupa la pantalla en horizontal. */
 #app {

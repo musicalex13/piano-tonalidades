@@ -147,14 +147,21 @@
   }
 
   // ---------- Tamaño real de la pantalla ----------
-  // iOS no siempre da bien 100vh en la app de inicio; medimos la ventana nosotros.
+  // En la app de inicio, iOS puede dar medidas distintas según a quién le preguntes.
+  // Usamos la más pequeña para que el teclado nunca se salga de la pantalla.
   function fit() {
-    const r = document.documentElement.style;
-    r.setProperty('--vw', window.innerWidth + 'px');
-    r.setProperty('--vh', window.innerHeight + 'px');
+    const de = document.documentElement;
+    const vv = window.visualViewport;
+    let w = Math.min(window.innerWidth, de.clientWidth || window.innerWidth);
+    let h = Math.min(window.innerHeight, de.clientHeight || window.innerHeight);
+    if (vv) { w = Math.min(w, Math.floor(vv.width)); h = Math.min(h, Math.floor(vv.height)); }
+    de.style.setProperty('--vw', w + 'px');
+    de.style.setProperty('--vh', h + 'px');
   }
   fit();
   window.addEventListener('resize', fit);
+  window.addEventListener('pageshow', fit);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
   window.addEventListener('orientationchange', () => setTimeout(fit, 250));
 
   // ---------- Teclado ----------

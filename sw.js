@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra sin conexión.
-const CACHE = 'piano-v2';
+const CACHE = 'piano-v3';
 const FILES = [
   './',
   'index.html',
