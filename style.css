@@ -1,0 +1,156 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #111;
+  color: #eee;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+body { position: fixed; inset: 0; }
+
+/* El contenedor ocupa la pantalla en horizontal. */
+#app {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(6px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+}
+
+/* Si el teléfono está en vertical (o tiene bloqueada la rotación),
+   giramos todo 90° para que el piano siempre quede a lo largo. */
+@media (orientation: portrait) {
+  #app {
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform-origin: top left;
+    transform: translateX(100vw) rotate(90deg);
+    /* Con el giro, el borde superior físico (isla dinámica) queda a la izquierda del piano. */
+    padding:
+      max(6px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left))
+      max(10px, env(safe-area-inset-top));
+  }
+  #start .start-box { transform: rotate(90deg); }
+}
+
+#bar {
+  flex: 0 0 auto;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.group { display: flex; align-items: center; gap: 8px; }
+
+.btn {
+  height: 38px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.btn.wide { font-size: 15px; min-width: 96px; }
+.btn:active { background: #444; }
+.btn:disabled { opacity: 0.3; }
+
+.label { font-size: 15px; min-width: 112px; text-align: center; color: #ccc; }
+
+.now {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffd27a;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#keyboard {
+  position: relative;
+  flex: 1 1 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  border-top: 4px solid #8a1c1c;
+}
+
+.key {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.key.white {
+  height: 100%;
+  background: linear-gradient(#f4f4f4, #fff 85%, #e6e6e6);
+  border-right: 1px solid #999;
+  border-radius: 0 0 6px 6px;
+  color: #333;
+  z-index: 1;
+  padding-bottom: 10px;
+}
+.key.white.down { background: linear-gradient(#d9d9d9, #e9e9e9); box-shadow: inset 0 6px 10px rgba(0,0,0,.25); }
+
+.key.black {
+  height: 62%;
+  background: linear-gradient(#333, #111 90%);
+  border-radius: 0 0 5px 5px;
+  color: #ddd;
+  z-index: 2;
+  padding-bottom: 8px;
+  box-shadow: 0 3px 4px rgba(0,0,0,.5);
+}
+.key.black.down { background: linear-gradient(#555, #2a2a2a); box-shadow: none; }
+
+.key .n1 { font-size: 17px; font-weight: 700; line-height: 1.15; }
+.key .n2 { font-size: 12px; opacity: .75; line-height: 1.15; }
+.key.white .oct { font-size: 11px; opacity: .45; }
+.key.tonic .n1 { color: #8a1c1c; }
+
+/* Pantalla de inicio: el audio del iPhone solo arranca con un toque. */
+#start {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, .92);
+}
+#start.hidden { display: none; }
+.start-box { text-align: center; padding: 20px; }
+.start-title { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+.start-sub { font-size: 15px; color: #aaa; }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Piano</title>
+  <meta name="description" content="Piano de una octava para ubicar tonalidades de oído.">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Piano">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="bar">
+      <div class="group">
+        <button id="oct-down" class="btn" aria-label="Bajar octava">−</button>
+        <div id="oct-label" class="label">Octava 4</div>
+        <button id="oct-up" class="btn" aria-label="Subir octava">+</button>
+      </div>
+      <div id="now" class="now" aria-live="polite"></div>
+      <div class="group">
+        <button id="names" class="btn wide" aria-label="Cambiar nombres de notas">Do Re Mi</button>
+      </div>
+    </header>
+    <main id="keyboard" aria-label="Teclado de piano"></main>
+  </div>
+
+  <div id="start" role="button" tabindex="0">
+    <div class="start-box">
+      <div class="start-title">Toca para empezar</div>
+      <div class="start-sub">Si no suena, revisa que el iPhone no esté en silencio.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
